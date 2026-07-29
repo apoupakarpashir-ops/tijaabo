@@ -1,0 +1,670 @@
+Logo design · HTML
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Design Projects — Abubakar Bashir Ahmed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --deep-green: #052315;
+            --deep-green-2: #0a3620;
+            --deep-green-3: #0e4a2c;
+            --lime: #8fc63f;
+            --lime-soft: #b8dd7b;
+            --white: #ffffff;
+            --ivory: #fbfcfa;
+            --mist: #f2f6ee;
+            --ink-60: rgba(5, 35, 21, 0.62);
+            --ink-40: rgba(5, 35, 21, 0.42);
+            --shadow-lux: 0 30px 60px -20px rgba(5, 35, 21, 0.25);
+            --ease: cubic-bezier(.22, .9, .3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--deep-green);
+            background: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Jost', sans-serif;
+            font-weight: 600;
+            letter-spacing: .2px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .wrap {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        ::selection {
+            background: var(--lime);
+            color: var(--deep-green);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity .9s var(--ease), transform .9s var(--ease);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-d1 {
+            transition-delay: .1s;
+        }
+
+        .reveal-d2 {
+            transition-delay: .2s;
+        }
+
+        .reveal-d3 {
+            transition-delay: .3s;
+        }
+
+        .reveal-d4 {
+            transition-delay: .4s;
+        }
+
+        .reveal-d5 {
+            transition-delay: .5s;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            background: rgba(5, 35, 21, 0.92);
+            backdrop-filter: blur(14px);
+        }
+
+        nav.wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            font-family: 'Jost', sans-serif;
+            letter-spacing: 1px;
+            font-size: 19px;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(143, 198, 63, .5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: var(--lime);
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 44px;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, .82);
+            font-size: 14px;
+            letter-spacing: .5px;
+            position: relative;
+            padding-bottom: 6px;
+            transition: color .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1200;
+        }
+
+        .burger span {
+            width: 26px;
+            height: 1.5px;
+            background: var(--white);
+            transition: .35s;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 34px;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 999px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all .4s var(--ease);
+        }
+
+        .btn-primary {
+            background: var(--lime);
+            color: var(--deep-green);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 30px -10px rgba(143, 198, 63, .55);
+        }
+
+        .btn-ghost {
+            border-color: rgba(5, 35, 21, .25);
+            color: var(--deep-green);
+        }
+
+        .btn-ghost:hover {
+            background: var(--deep-green);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .page-hero {
+            background: linear-gradient(155deg, var(--deep-green) 0%, var(--deep-green-2) 55%, #0d3d24 100%);
+            padding: 190px 0 90px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .3;
+            background: var(--lime);
+            width: 400px;
+            height: 400px;
+            top: -140px;
+            right: -100px;
+            animation: float1 14s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-30px, 40px);
+            }
+        }
+
+        .breadcrumb {
+            color: rgba(255, 255, 255, .5);
+            font-size: 13px;
+            letter-spacing: .5px;
+            margin-bottom: 22px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .breadcrumb a {
+            color: var(--lime);
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: var(--lime);
+            font-weight: 600;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 26px;
+            height: 1px;
+            background: var(--lime);
+        }
+
+        .page-hero h1 {
+            color: var(--white);
+            font-size: clamp(34px, 5vw, 54px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+        }
+
+        .page-hero p {
+            color: rgba(255, 255, 255, .65);
+            font-size: 16px;
+            line-height: 1.85;
+            max-width: 640px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-pad {
+            padding: 100px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .g-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid #e7ece2;
+            box-shadow: 0 20px 40px -30px rgba(5, 35, 21, .25);
+            transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+        }
+
+        .g-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px -25px rgba(5, 35, 21, .32);
+        }
+
+        .g-card .g-img-wrap {
+            overflow: hidden;
+            background: #f4f6f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .g-card img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: contain;
+            transition: transform .7s var(--ease);
+        }
+
+        .g-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .g-card-body {
+            padding: 22px 24px;
+        }
+
+        .g-card-body .cat {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--lime);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .g-card-body h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .g-card-body p {
+            color: var(--ink-60);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .cta-band {
+            background: var(--deep-green);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-band h2 {
+            color: var(--white);
+            font-size: clamp(26px, 3.5vw, 36px);
+            margin-bottom: 18px;
+        }
+
+        .cta-band p {
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 32px;
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #031a10;
+            color: rgba(255, 255, 255, .6);
+            padding: 50px 0 26px;
+        }
+
+        .foot-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .foot-brand h4 {
+            color: var(--white);
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .foot-brand p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .45);
+        }
+
+        .social-row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .social-row a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .35s var(--ease);
+            color: rgba(255, 255, 255, .7);
+        }
+
+        .social-row a:hover {
+            background: var(--lime);
+            border-color: var(--lime);
+            color: var(--deep-green);
+            transform: translateY(-4px);
+        }
+
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 22px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, .4);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        @media (max-width:1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width:768px) {
+            .wrap {
+                padding: 0 24px;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 74%;
+                height: 100vh;
+                background: var(--deep-green);
+                flex-direction: column;
+                justify-content: center;
+                align-items: flex-start;
+                gap: 30px;
+                padding: 0 44px;
+                transition: right .5s var(--ease);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero {
+                padding: 150px 0 70px;
+            }
+
+            .foot-top,
+            .foot-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="siteHeader">
+        <nav class="wrap">
+            <a href="index.html" class="logo"><span class="logo-mark"><img src="assets/portfolio/logo-mark.png" alt=""></span> Abubakar<span
+                    style="color:var(--lime)">.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="burger" id="burger"><span></span><span></span><span></span></div>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <div class="blob"></div>
+        <div class="wrap">
+            <div class="breadcrumb reveal"><a href="index.html">Home</a> / <a href="index.html#portfolio">Portfolio</a>
+                / Logos</div>
+            <div class="eyebrow reveal reveal-d1">Portfolio — Logos</div>
+            <h1 class="reveal reveal-d2">Logo Design Projects</h1>
+            <p class="reveal reveal-d3">A selection of finished logo marks designed for real clients — each built to be
+                simple, distinctive and easy to recognize across print and digital.</p>
+        </div>
+    </section>
+
+    <section class="section-pad light-section">
+        <div class="wrap">
+            <div class="gallery-grid">
+                <div class="g-card reveal ">
+                    <div class="g-img-wrap"><img src="assets/portfolio/logo-aabuu-creative.png" alt="Aabuu Creative">
+                    </div>
+                    <div class="g-card-body">
+                        <span class="cat">Logos</span>
+                        <h3>Aabuu Creative</h3>
+                        <p>A playful, hand-crafted wordmark for a creative studio.</p>
+                    </div>
+                </div>
+                <div class="g-card reveal reveal-d1">
+                    <div class="g-img-wrap"><img src="assets/portfolio/logo-bile-events.png" alt="Bile Events"></div>
+                    <div class="g-card-body">
+                        <span class="cat">Logos</span>
+                        <h3>Bile Events</h3>
+                        <p>A bold numeral-based mark built for an events company.</p>
+                    </div>
+                </div>
+                <div class="g-card reveal reveal-d2">
+                    <div class="g-img-wrap"><img src="assets/portfolio/logo-urban-coffee.png" alt="Urban Coffee"></div>
+                    <div class="g-card-body">
+                        <span class="cat">Logos</span>
+                        <h3>Urban Coffee</h3>
+                        <p>A warm coffee-cup icon paired with classic serif type.</p>
+                    </div>
+                </div>
+                <div class="g-card reveal reveal-d1">
+                    <div class="g-img-wrap"><img src="assets/portfolio/logo-modern-furniture.png"
+                            alt="Modern Furniture Company"></div>
+                    <div class="g-card-body">
+                        <span class="cat">Logos</span>
+                        <h3>Modern Furniture Company</h3>
+                        <p>A clean sofa icon logo for a modern furniture brand.</p>
+                    </div>
+                </div>
+                <div class="g-card reveal reveal-d2">
+                    <div class="g-img-wrap"><img src="assets/portfolio/logo-ermaan-supermarket.png"
+                            alt="Ermaan Supermarket"></div>
+                    <div class="g-card-body">
+                        <span class="cat">Logos</span>
+                        <h3>Ermaan Supermarket</h3>
+                        <p>A friendly shopping-cart mark for a local supermarket.</p>
+                    </div>
+                </div>
+                <div class="g-card reveal reveal-d3">
+                    <div class="g-img-wrap"><img src="assets/portfolio/logo-ssswa.png" alt="SSSWA"></div>
+                    <div class="g-card-body">
+                        <span class="cat">Logos</span>
+                        <h3>SSSWA</h3>
+                        <p>An emblem-style logo for the Somalia School Social Workers Association.</p>
+                    </div>
+                </div>
+                <div class="g-card reveal ">
+                    <div class="g-img-wrap"><img src="assets/portfolio/logo-bilicsan-electronics.png"
+                            alt="Bilicsan Electronics"></div>
+                    <div class="g-card-body">
+                        <span class="cat">Logos</span>
+                        <h3>Bilicsan Electronics</h3>
+                        <p>A dynamic plug-and-swoosh mark for an electronics retailer.</p>
+                    </div>
+                </div>
+                <div class="g-card reveal reveal-d1">
+                    <div class="g-img-wrap"><img src="assets/portfolio/logo-soft-crown.png" alt="Soft Crown"></div>
+                    <div class="g-card-body">
+                        <span class="cat">Logos</span>
+                        <h3>Soft Crown</h3>
+                        <p>An elegant typographic logo for a beauty and lifestyle brand.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="wrap">
+            <h2 class="reveal">Have a project like this in mind?</h2>
+            <p class="reveal reveal-d1">I'd love to hear about it — reach out and let's talk about how to bring your
+                idea to life.</p>
+            <a href="index.html#contact" class="btn btn-primary reveal reveal-d2">Let's Work Together</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot-top">
+                <div class="foot-brand">
+                    <h4>Abubakar Bashir Ahmed</h4>
+                    <p>Graphic Designer · Content Creator · Web Developer</p>
+                </div>
+                <div class="social-row">
+                    <a href="https://www.facebook.com/share/1BfQXyjr32/?mibextid=wwXIfr" target="_blank" rel="noopener"
+                        aria-label="Facebook">f</a>
+                    <a href="https://www.tiktok.com/@apoupakar..10?_r=1&_t=ZS-98LvaXLiDll" target="_blank"
+                        rel="noopener" aria-label="TikTok">♪</a>
+                    <a href="mailto:apoupakarpashir@gmail.com" aria-label="Email">✉</a>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span id="year"></span>
+                <span>Designed &amp; built with care.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = '© ' + new Date().getFullYear() + ' Abubakar Bashir Ahmed. All rights reserved.';
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => { navLinks.classList.toggle('open'); });
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        const revealEls = document.querySelectorAll('.reveal');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('in'); }
+            });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.page-hero .reveal').forEach(el => el.classList.add('in'));
+        });
+    </script>
+</body>
+
+</html>
